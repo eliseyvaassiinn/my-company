@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <span class="eyebrow">НАШІ ПРЕДСТАВНИЦТВА</span>
+    <h1>{{ country }}</h1>
+    <p>Контактна інформація нашого представництва.</p>
+
+    <div class="card country-card">
+        <h3>Офіс у місті {{ city }}</h3>
+        <p><strong>Країна:</strong> {{ country }}</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <p><strong>Телефон:</strong> {{ phone }}</p>
+    </div>
+
+    <a href="{% url 'contacts' %}" class="product-button back-button">
+        ← Усі контакти
+    </a>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <span class="eyebrow">MYCOMPANY WORLDWIDE</span>
+    <h1>Наші представництва</h1>
+    <p>Ми працюємо в різних країнах, щоб бути ближче до наших клієнтів.</p>
+
+    <div class="cards">
+        <article class="card">
+            <div class="product-icon">🇫🇷</div>
+            <h3>Франція</h3>
+            <p>Наш офіс у Парижі.</p>
+            <a href="{% url 'france' %}">Контакти представництва →</a>
+        </article>
+
+        <article class="card">
+            <div class="product-icon">🇺🇦</div>
+            <h3>Україна</h3>
+            <p>Наш офіс у Києві.</p>
+            <a href="{% url 'ukraine' %}">Контакти представництва →</a>
+        </article>
+
+        <article class="card">
+            <div class="product-icon">🇦🇹</div>
+            <h3>Австрія</h3>
+            <p>Наш офіс у Відні.</p>
+            <a href="{% url 'austria' %}">Контакти представництва →</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

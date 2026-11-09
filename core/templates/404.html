@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Сторінку не знайдено | MyCompany</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body.error-page {
+            min-height: 100vh;
+            margin: 0;
+            background: #101827;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-header {
+            width: min(1100px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .error-logo {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .error-logo span {
+            color: #4385ff;
+        }
+
+        .error-label {
+            color: #8996aa;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .error-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px 100px;
+        }
+
+        .error-inner {
+            max-width: 650px;
+            animation: appear 0.8s ease both;
+        }
+
+        .error-number {
+            position: relative;
+            font-size: clamp(130px, 25vw, 230px);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -12px;
+            color: #4385ff;
+            text-shadow: 0 0 70px rgba(67, 133, 255, 0.25);
+        }
+
+        .error-number::after {
+            content: "404";
+            position: absolute;
+            inset: 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+            transform: translate(7px, 7px);
+            z-index: -1;
+        }
+
+        .error-content h1 {
+            color: white;
+            font-size: clamp(26px, 5vw, 38px);
+            margin: 25px 0 15px;
+        }
+
+        .error-description {
+            color: #aab6ca;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .error-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .error-button.primary {
+            background: #3478f6;
+            color: white;
+        }
+
+        .error-button.primary:hover {
+            background: #2463d8;
+            transform: translateY(-3px);
+        }
+
+        .error-button.secondary {
+            border: 1px solid #354258;
+            color: #d5deed;
+        }
+
+        .error-button.secondary:hover {
+            background: #1b293d;
+            transform: translateY(-3px);
+        }
+
+        .error-footer {
+            text-align: center;
+            padding: 25px;
+            color: #718097;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .error-header {
+                padding: 20px 0;
+            }
+
+            .error-content {
+                padding: 40px 20px 70px;
+            }
+
+            .error-number {
+                letter-spacing: -7px;
+            }
+
+            .error-description {
+                font-size: 14px;
+            }
+
+            .error-actions {
+                flex-direction: column;
+            }
+
+            .error-button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .error-inner {
+                animation: none;
+            }
+
+            .error-button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="error-page">
+
+    <header class="error-header">
+        <div class="error-logo">MY<span>COMPANY</span></div>
+        <div class="error-label">ERROR PAGE</div>
+    </header>
+
+    <main class="error-content">
+        <div class="error-inner">
+            <div class="error-number">404</div>
+
+            <h1>Сторінку не знайдено</h1>
+
+            <p class="error-description">
+                Схоже, ця сторінка загубилася.
+                Можливо, посилання неправильне або сторінку було переміщено.
+                Але не хвилюйтеся — ви можете повернутися назад.
+            </p>
+
+            <div class="error-actions">
+                <a href="{% url 'home' %}" class="error-button primary">
+                    ← На головну
+                </a>
+
+                <a href="javascript:history.back()" class="error-button secondary">
+                    Повернутися назад
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="error-footer">
+        MYCOMPANY · YOUR TRUSTED PARTNER
+    </footer>
+
+</body>
+
+</html>

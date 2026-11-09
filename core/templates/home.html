@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+<section class="section">
+
+    <div class="catalog-heading">
+        <div>
+            <span class="eyebrow">MYCOMPANY STORE</span>
+            <h1>Каталог товарів</h1>
+            <p>{{ greeting }} Ласкаво просимо до нашого магазину!</p>
+        </div>
+
+        <span class="product-count">
+            Знайдено товарів: {{ products_count }}
+        </span>
+    </div>
+
+    {% if products %}
+    <div class="cards">
+
+        {% for product in products %}
+        <article class="card product-card {% if product.price > 5000 %}expensive-product{% endif %}">
+
+            <div class="product-top">
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+                {% if product.discount > 0 %}
+                <span class="discount-badge">
+                    -{{ product.discount }}%
+                </span>
+                {% endif %}
+            </div>
+
+            <div class="product-icon">
+                {% if 'Ноутбук' in product.name %}💻
+                {% elif 'Смартфон' in product.name %}📱
+                {% elif 'Навушники' in product.name %}🎧
+                {% elif 'Рюкзак' in product.name %}🎒
+                {% else %}⌚
+                {% endif %}
+            </div>
+
+            <h3>{{ product.name|replace_a }}</h3>
+
+            <p class="product-description">
+                Категорія: {{ product.category }}
+            </p>
+
+            <div class="product-pricing">
+                <span class="old-price">
+                    Початкова ціна: {{ product.price }} грн
+                </span>
+
+                {% if product.discount > 0 %}
+                <span class="discount-info">
+                    Знижка: {{ product.discount }}%
+                </span>
+                {% else %}
+                <span class="no-discount">
+                    Без знижки
+                </span>
+                {% endif %}
+
+                <span class="new-price">
+                    Кінцева ціна: {{ product.final_price|floatformat:2 }} грн
+                </span>
+            </div>
+
+            {% if product.price > 5000 %}
+            <p class="expensive-label">
+                Преміум товар
+            </p>
+            {% endif %}
+
+            <a href="{% url 'contacts' %}" class="product-button">
+                Дізнатися більше →
+            </a>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="empty-products">
+        <h2>Товарів поки немає</h2>
+        <p>Наразі каталог порожній. Завітайте пізніше.</p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+
+from datetime import datetime
+
+from django.shortcuts import render
+
+
+class Product:
+    def __init__(self, name, category, price, discount):
+        self.name = name
+        self.category = category
+        self.price = price
+        self.discount = discount
+        self.final_price = price * (1 - discount / 100)
+
+
+def catalog(request):
+    products = [
+        Product('Ноутбук Lenovo', 'Електроніка', 899, 10),
+        Product('Смартфон Samsung', 'Електроніка', 650, 15),
+        Product('Навушники Sony', 'Аксесуари', 120, 5),
+        Product('Рюкзак Nike', 'Аксесуари', 75, 0),
+        Product('Смарт-годинник Apple', 'Гаджети', 399, 12),
+        Product('Компьютер ASUS', 'Електроніка', 5500, 8),
+    ]
+
+    current_hour = datetime.now().hour
+
+    if current_hour < 12:
+        greeting = 'Доброго ранку!'
+    elif current_hour < 18:
+        greeting = 'Добрий день!'
+    else:
+        greeting = 'Добрий вечір!'
+
+    return render(request, 'home.html', {
+        'title': 'Каталог товарів',
+        'products': products,
+        'greeting': greeting,
+        'products_count': len(products),
+    })
+
+
+def home(request):
+    return catalog(request)
+
+
+def news(request):
+    return render(request, 'news.html', {'title': 'Новини'})
+
+
+def management(request):
+    return render(request, 'management.html', {'title': 'Керівництво'})
+
+
+def about(request):
+    return render(request, 'about.html', {'title': 'Про компанію'})
+
+
+def contacts(request):
+    return render(request, 'contacts.html', {'title': 'Контакти'})
+
+def custom_404(request, exception):
+    return render(request, '404.html', status=404)
