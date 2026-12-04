@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% load custom_filters %}
 
+{% block title %}{{ title }}{% endblock %}
+
 {% block content %}
 <section class="section">
 
@@ -11,35 +13,46 @@
             <p>{{ greeting }} Ласкаво просимо до нашого магазину!</p>
         </div>
 
+        {% with total=products|length %}
         <span class="product-count">
-            Знайдено товарів: {{ products_count }}
+            Знайдено товарів: {{ total }}
         </span>
+        {% endwith %}
+    </div>
+
+    <div class="company-info">
+        <h2>{{ company.name }}</h2>
+        <p>Місто: {{ company.city }}</p>
+        <p>Кількість працівників: {{ company.employees }}</p>
+        <p>Рік: {{ company_data.year }}</p>
+        <p>Спеціалізація: {{ company_data.specialization }}</p>
+
+        <h3>Наші переваги:</h3>
+        <ul>
+            {% for advantage in company_data.advantages %}
+            <li>{{ advantage }}</li>
+            {% endfor %}
+        </ul>
     </div>
 
     {% if products %}
     <div class="cards">
-
         {% for product in products %}
         <article class="card product-card {% if product.price > 5000 %}expensive-product{% endif %}">
 
             <div class="product-top">
-                <span class="product-category">
-                    {{ product.category }}
-                </span>
+                <span class="product-category">{{ product.category }}</span>
 
                 {% if product.discount > 0 %}
-                <span class="discount-badge">
-                    -{{ product.discount }}%
-                </span>
+                <span class="discount-badge">-{{ product.discount }}%</span>
                 {% endif %}
             </div>
 
-            <div class="product-icon">
-                {% if 'Ноутбук' in product.name %}💻
-                {% elif 'Смартфон' in product.name %}📱
-                {% elif 'Навушники' in product.name %}🎧
-                {% elif 'Рюкзак' in product.name %}🎒
-                {% else %}⌚
+            <div class="product-image">
+                {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                {% else %}
+                <span>Фото відсутнє</span>
                 {% endif %}
             </div>
 
@@ -59,31 +72,24 @@
                     Знижка: {{ product.discount }}%
                 </span>
                 {% else %}
-                <span class="no-discount">
-                    Без знижки
-                </span>
+                <span class="no-discount">Без знижки</span>
                 {% endif %}
 
                 <span class="new-price">
-                    Кінцева ціна: {{ product.final_price|floatformat:2 }} грн
+                    Кінцева ціна: {{ product.final_price|format_price }} грн
                 </span>
             </div>
 
             {% if product.price > 5000 %}
-            <p class="expensive-label">
-                Преміум товар
-            </p>
+            <p class="expensive-label">Преміум товар</p>
             {% endif %}
 
             <a href="{% url 'contacts' %}" class="product-button">
                 Дізнатися більше →
             </a>
-
         </article>
         {% endfor %}
-
     </div>
-
     {% else %}
     <div class="empty-products">
         <h2>Товарів поки немає</h2>
@@ -92,4 +98,8 @@
     {% endif %}
 
 </section>
+{% endblock %}
+
+{% block extra_content %}
+<p>Дякуємо, що обираєте MyCompany!</p>
 {% endblock %}
