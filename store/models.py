@@ -244,3 +244,58 @@ class Product(models.Model):
 
     def get_final_price(self):
         return self.discount_price if self.discount_price else self.price
+
+
+class Customer(models.Model):
+    first_name = models.CharField(max_length=100, verbose_name="Ім'я")
+    last_name = models.CharField(max_length=100, verbose_name="Прізвище")
+    email = models.EmailField(unique=True, verbose_name="Email")
+    phone = models.CharField(max_length=20, verbose_name="Телефон")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата реєстрації")
+    is_active = models.BooleanField(default=True, verbose_name="Активний")
+
+    class Meta:
+        verbose_name = "Клієнт"
+        verbose_name_plural = "Клієнти"
+
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}"
+
+
+class Order(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Очікує обробки'),
+        ('processing', 'Обробляється'),
+        ('completed', 'Завершено'),
+        ('cancelled', 'Скасовано'),
+    ]
+
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.PROTECT,
+        related_name='orders',
+        verbose_name="Клієнт"
+    )
+    order_number = models.CharField(max_length=30, unique=True, verbose_name="Номер замовлення")
+    total_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(0)],
+        verbose_name="Загальна сума"
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pending',
+        verbose_name="Статус"
+    )
+    delivery_address = models.CharField(max_length=255, verbose_name="Адреса доставки")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата замовлення")
+
+    class Meta:
+        verbose_name = "Замовлення"
+        verbose_name_plural = "Замовлення"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.order_number
