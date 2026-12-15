@@ -336,3 +336,273 @@ footer {
         flex-direction: column;
     }
 }
+
+
+/* MODERATION PANEL */
+
+.moderation-page {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.moderation-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0 45px;
+}
+
+.moderation-stat,
+.moderation-card,
+.moderation-form-card,
+.moderation-delete-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .05);
+}
+
+.moderation-stat span,
+.moderation-stat small {
+    display: block;
+    color: #777;
+}
+
+.moderation-stat strong {
+    display: block;
+    font-size: 34px;
+    margin: 10px 0;
+    color: #2563eb;
+}
+
+.moderation-heading {
+    margin-bottom: 22px;
+}
+
+.moderation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.moderation-card {
+    text-decoration: none;
+    color: #222;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.moderation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+}
+
+.moderation-card-top,
+.moderation-card-bottom,
+.moderation-actions,
+.moderation-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.moderation-icon {
+    font-size: 28px;
+    color: #2563eb;
+}
+
+.moderation-arrow {
+    color: #999;
+}
+
+.moderation-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.moderation-card-bottom {
+    justify-content: flex-start;
+    margin-top: 20px;
+    color: #777;
+}
+
+.moderation-card-bottom strong {
+    font-size: 26px;
+    color: #2563eb;
+}
+
+.moderation-back {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.moderation-table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .05);
+}
+
+.moderation-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.moderation-table th,
+.moderation-table td {
+    padding: 17px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.moderation-table th {
+    background: #f7f8fc;
+    color: #555;
+}
+
+.moderation-edit,
+.moderation-delete,
+.moderation-cancel {
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.moderation-edit {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.moderation-delete {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.moderation-form-card {
+    max-width: 760px;
+    margin: 20px auto;
+}
+
+.moderation-field {
+    margin-bottom: 20px;
+}
+
+.moderation-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.moderation-field input,
+.moderation-field textarea,
+.moderation-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.moderation-field input[type="checkbox"] {
+    width: auto;
+}
+
+.moderation-field small {
+    display: block;
+    color: #777;
+    margin-top: 6px;
+}
+
+.field-error {
+    display: block;
+    color: #dc2626;
+    margin-top: 6px;
+}
+
+.moderation-warning {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.moderation-cancel {
+    color: #555;
+    background: #f1f1f1;
+}
+
+.moderation-delete-card {
+    max-width: 550px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.delete-icon {
+    display: inline-flex;
+    width: 55px;
+    height: 55px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.delete-object {
+    background: #f7f8fc;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.delete-object strong,
+.delete-object small {
+    display: block;
+}
+
+.delete-warning {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.moderation-delete-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.moderation-message {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .moderation-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .moderation-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .moderation-table th,
+    .moderation-table td {
+        padding: 12px;
+    }
+}

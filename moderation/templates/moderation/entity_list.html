@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ entity.title }}{% endblock %}
+
+{% block content %}
+<section class="section moderation-page">
+
+    <div class="catalog-heading">
+        <div>
+            <span class="eyebrow">MYCOMPANY / MODERATION</span>
+            <h1>{{ entity.title }}</h1>
+            <p>Перегляд та керування записами.</p>
+        </div>
+
+        <a href="{% url 'moderation:entity_create' model_name %}" class="product-button">
+            + Додати запис
+        </a>
+    </div>
+
+    <a href="{% url 'moderation:dashboard' %}" class="moderation-back">
+        ← Назад до модерації
+    </a>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="moderation-message">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="moderation-table-wrapper">
+        <table class="moderation-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Назва / інформація</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for object in objects %}
+                <tr>
+                    <td>#{{ object.pk }}</td>
+                    <td>{{ object }}</td>
+                    <td>
+                        <div class="moderation-actions">
+                            <a href="{% url 'moderation:entity_update' model_name object.pk %}" class="moderation-edit">
+                                Редагувати
+                            </a>
+
+                            <a href="{% url 'moderation:entity_delete' model_name object.pk %}"
+                                class="moderation-delete">
+                                Видалити
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Записів поки немає.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+{% endblock %}

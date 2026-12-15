@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ action }} - {{ entity.singular }}{% endblock %}
+{% block content %}
+<section class="section moderation-page">
+    <div class="catalog-heading">
+        <div>
+            <span class="eyebrow">MYCOMPANY / MODERATION</span>
+            <h1>{{ action }}: {{ entity.singular }}</h1>
+            <p>Заповніть поля нижче для керування записом.</p>
+        </div>
+    </div>
+
+    <a href="{% url 'moderation:entity_list' model_name %}" class="moderation-back">Назад до списку</a>
+
+    {% if is_edit %}
+    <div class="moderation-warning">
+        <strong>Увага!</strong>
+        Ви редагуєте існуючий запис. Після збереження зміни буде застосовано до бази даних.
+    </div>
+    {% endif %}
+
+    <div class="moderation-form-card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="moderation-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+            <div class="field-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="moderation-form-actions">
+                <button type="submit" class="product-button">Зберегти</button>
+                <a href="{% url 'moderation:entity_list' model_name %}" class="moderation-cancel">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

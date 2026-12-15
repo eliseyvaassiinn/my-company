@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Модерація{% endblock %}
+
+{% block content %}
+<section class="section moderation-page">
+
+    <div class="catalog-heading">
+        <div>
+            <span class="eyebrow">MYCOMPANY ADMINISTRATION</span>
+            <h1>Панель модерації</h1>
+            <p>Керування даними компанії в одному місці.</p>
+        </div>
+    </div>
+
+    <div class="moderation-summary">
+        <div class="moderation-stat">
+            <span>Усього записів</span>
+            <strong>{{ total_count }}</strong>
+            <small>У всіх сутностях</small>
+        </div>
+        <div class="moderation-stat">
+            <span>Сутностей</span>
+            <strong>{{ entities|length }}</strong>
+            <small>Доступно для керування</small>
+        </div>
+    </div>
+
+    <h2 class="moderation-heading">Оберіть сутність</h2>
+
+    <div class="moderation-grid">
+        {% for entity in entities %}
+        <a href="{% url 'moderation:entity_list' entity.key %}" class="moderation-card">
+
+            <div class="moderation-card-top">
+                <span class="moderation-icon">
+                    {% if entity.key == 'categories' %}▦
+                    {% elif entity.key == 'manufacturers' %}◈
+                    {% elif entity.key == 'products' %}□
+                    {% elif entity.key == 'customers' %}♙
+                    {% else %}▤{% endif %}
+                </span>
+                <span class="moderation-arrow">↗</span>
+            </div>
+
+            <h3>{{ entity.title }}</h3>
+            <p>Кількість записів у базі даних</p>
+
+            <div class="moderation-card-bottom">
+                <strong>{{ entity.count }}</strong>
+                <span>Записів</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

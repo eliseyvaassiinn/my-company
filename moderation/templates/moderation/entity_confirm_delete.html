@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Видалення — {{ entity.singular }}{% endblock %}
+
+{% block content %}
+<section class="section moderation-page">
+
+    <div class="moderation-delete-card">
+        <div class="delete-icon">!</div>
+
+        <span class="eyebrow">MYCOMPANY / MODERATION</span>
+        <h1>Підтвердження видалення</h1>
+
+        <p>
+            Ви збираєтеся видалити запис:
+        </p>
+
+        <div class="delete-object">
+            <strong>{{ object }}</strong>
+            <small>ID: {{ object.pk }}</small>
+        </div>
+
+        <p class="delete-warning">
+            Увага! Цю дію не можна буде скасувати.
+            Пов'язані записи можуть обмежувати видалення.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="moderation-form-actions">
+                <button type="submit" class="moderation-delete-button">
+                    Так, видалити
+                </button>
+
+                <a href="{% url 'moderation:entity_list' model_name %}" class="moderation-cancel">
+                    Ні, повернутися
+                </a>
+            </div>
+        </form>
+    </div>
+
+</section>
+{% endblock %}
