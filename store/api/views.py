@@ -19,9 +19,13 @@ class ManufacturerViewSet(viewsets.ModelViewSet):
     serializer_class = ManufacturerSerializer
 
 
+from .pagination import ProductPagination
+
+
 class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    pagination_class = ProductPagination
 
 
 class CustomerViewSet(viewsets.ModelViewSet):

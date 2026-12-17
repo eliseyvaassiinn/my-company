@@ -1,11 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: '/static/react/',
+
+  base: command === 'build' ? '/static/react/' : '/',
+
   build: {
     outDir: '../static/react',
     emptyOutDir: true,
   },
-})
+}))

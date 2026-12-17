@@ -35,60 +35,122 @@ function Home() {
 }
 
 // Каталог товаров из Django API
+// Каталог товаров с пагинацией
 function Catalog() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
+  const [totalCount, setTotalCount] = useState(0)
+
+  const pageSize = 24
+  const totalPages = Math.ceil(totalCount / pageSize)
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/products/')
+    setLoading(true)
+    setError('')
+
+    fetch(`http://127.0.0.1:8000/api/products/?page=${currentPage}`)
       .then(response => {
-        if (!response.ok) throw new Error('Ошибка сервера')
+        if (!response.ok) {
+          throw new Error('Ошибка сервера')
+        }
         return response.json()
       })
-      .then(data => setProducts(data))
+      .then(data => {
+        setProducts(data.results)
+        setTotalCount(data.count)
+      })
       .catch(error => {
         console.error(error)
         setError('Не удалось загрузить товары.')
       })
       .finally(() => setLoading(false))
-  }, [])
+  }, [currentPage])
 
   if (loading) {
-    return <main className="page"><h1>Загрузка товаров...</h1></main>
+    return (
+      <main className="page">
+        <h1>Загрузка товаров...</h1>
+      </main>
+    )
   }
 
   if (error) {
-    return <main className="page"><h1>{error}</h1></main>
+    return (
+      <main className="page">
+        <h1>{error}</h1>
+      </main>
+    )
   }
 
   return (
     <main className="page">
       <h1>Каталог товаров</h1>
 
+      <p>Всего товаров: {totalCount}</p>
+
       {products.length === 0 ? (
         <p>Товары пока отсутствуют.</p>
       ) : (
-        <div className="products-grid">
-          {products.map(product => (
-            <article className="product-card" key={product.id}>
-              <h2>{product.name}</h2>
-              <p>{product.short_description}</p>
+        <>
+          <div className="products-grid">
+            {products.map(product => (
+              <article className="product-card" key={product.id}>
+                <h2>{product.name}</h2>
 
-              <p className="price">
-                {product.discount_price
-                  ? `${product.discount_price} €`
-                  : `${product.price} €`}
-              </p>
+                <p>{product.short_description}</p>
 
-              <p>В наличии: {product.stock_quantity}</p>
+                <p className="price">
+                  {product.discount_price
+                    ? `${product.discount_price} €`
+                    : `${product.price} €`}
+                </p>
 
-              <p>
-                Статус: {product.is_available ? 'Доступен' : 'Недоступен'}
-              </p>
-            </article>
-          ))}
-        </div>
+                <p>В наличии: {product.stock_quantity}</p>
+
+                <p>
+                  Статус: {product.is_available ? 'Доступен' : 'Недоступен'}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="pagination">
+              <button
+                className="button"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Назад
+              </button>
+
+              {Array.from({ length: totalPages }, (_, index) => (
+                <button
+                  key={index + 1}
+                  className="button"
+                  disabled={currentPage === index + 1}
+                  onClick={() => setCurrentPage(index + 1)}
+                >
+                  {index + 1}
+                </button>
+              ))}
+
+              <button
+                className="button"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Далее
+              </button>
+            </div>
+          )}
+
+          <p>
+            Страница {currentPage} из {totalPages}
+          </p>
+        </>
       )}
     </main>
   )
