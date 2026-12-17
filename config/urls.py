@@ -1,5 +1,7 @@
 from django.contrib import admin
 from django.urls import path, include, re_path
+from django.conf import settings
+from django.conf.urls.static import static
 from core.views import react_app
 
 urlpatterns = [
@@ -12,6 +14,12 @@ urlpatterns = [
     # Панель модерации Django
     path('moderation/', include('moderation.urls')),
 
-    # Все остальные страницы обслуживает React
+    # React frontend
     re_path(r'^.*$', react_app),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )

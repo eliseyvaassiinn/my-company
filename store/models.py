@@ -108,6 +108,12 @@ class Product(models.Model):
         unique=True,
         verbose_name="Slug"
     )
+    image = models.ImageField(
+        upload_to='products/',
+        blank=True,
+        null=True,
+        verbose_name="Зображення товару"
+    )
     description = models.TextField(
         verbose_name="Опис"
     )
@@ -247,12 +253,30 @@ class Product(models.Model):
 
 
 class Customer(models.Model):
-    first_name = models.CharField(max_length=100, verbose_name="Ім'я")
-    last_name = models.CharField(max_length=100, verbose_name="Прізвище")
-    email = models.EmailField(unique=True, verbose_name="Email")
-    phone = models.CharField(max_length=20, verbose_name="Телефон")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата реєстрації")
-    is_active = models.BooleanField(default=True, verbose_name="Активний")
+    first_name = models.CharField(
+        max_length=100,
+        verbose_name="Ім'я"
+    )
+    last_name = models.CharField(
+        max_length=100,
+        verbose_name="Прізвище"
+    )
+    email = models.EmailField(
+        unique=True,
+        verbose_name="Email"
+    )
+    phone = models.CharField(
+        max_length=20,
+        verbose_name="Телефон"
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Дата реєстрації"
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="Активний"
+    )
 
     class Meta:
         verbose_name = "Клієнт"
@@ -276,7 +300,11 @@ class Order(models.Model):
         related_name='orders',
         verbose_name="Клієнт"
     )
-    order_number = models.CharField(max_length=30, unique=True, verbose_name="Номер замовлення")
+    order_number = models.CharField(
+        max_length=30,
+        unique=True,
+        verbose_name="Номер замовлення"
+    )
     total_amount = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -289,8 +317,14 @@ class Order(models.Model):
         default='pending',
         verbose_name="Статус"
     )
-    delivery_address = models.CharField(max_length=255, verbose_name="Адреса доставки")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата замовлення")
+    delivery_address = models.CharField(
+        max_length=255,
+        verbose_name="Адреса доставки"
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Дата замовлення"
+    )
 
     class Meta:
         verbose_name = "Замовлення"
