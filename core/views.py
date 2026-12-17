@@ -1,4 +1,5 @@
-
+from django.conf import settings
+from django.http import FileResponse, Http404
 from datetime import datetime
 
 from django.shortcuts import render
@@ -72,3 +73,11 @@ def contacts(request):
 
 def custom_404(request, exception):
     return render(request, '404.html', status=404)
+
+def react_app(request):
+    index_file = settings.BASE_DIR / 'static' / 'react' / 'index.html'
+
+    if not index_file.exists():
+        raise Http404('React build not found. Run npm run build.')
+
+    return FileResponse(index_file.open('rb'), content_type='text/html')
